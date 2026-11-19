@@ -7,6 +7,7 @@ import java.util.List;
 import cn.caldm.www.post_context.domain.model.BlogPostTag;
 import cn.caldm.www.post_context.domain.model.BlogPostTypeEnum;
 import cn.caldm.www.post_context.domain.model.CategoryTreeNode;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data 
@@ -24,6 +25,7 @@ public class PublicPostDTO {
     private Boolean isTop;
     private Boolean isOriginal;
     private LocalDateTime createTime;
+    private LocalDateTime updateTime;
     private LocalDateTime publishedTime;
     private Integer views;
     private Integer likes;
@@ -34,6 +36,17 @@ public class PublicPostDTO {
     private String seoDescription;
     private Boolean allowComment;
     private String reprintSource;
-    private List<BlogPostTag> tags = new ArrayList<>();
+    private List<Tag> tags = new ArrayList<>();
     private List<CategoryTreeNode> categories = new ArrayList<>();
+
+    public void  addTag(BlogPostTag tag) {
+        tags.add(new Tag(tag.getId(), tag.getName()));
+    }
+}
+
+@Data 
+@AllArgsConstructor 
+class Tag {
+    private Long id;
+    private String name;
 }
