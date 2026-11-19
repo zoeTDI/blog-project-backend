@@ -1,5 +1,7 @@
 package cn.caldm.www.post_context.publicpost;
 
+import java.util.ArrayList;
+
 import org.springframework.stereotype.Component;
 
 import cn.caldm.www.post_context.domain.model.BlogPost;
@@ -41,6 +43,8 @@ public class PublicPostAssembler {
             for (BlogPostTag tag : domain.getTags()) {
                 dto.addTag(tag);
             }
+        } else {
+            dto.setTags(new ArrayList<>());
         }
         dto.setCategories(domain.getCategories());
         return dto;
