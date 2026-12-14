@@ -1,8 +1,11 @@
 package cn.caldm.www.post_context.publicpost;
 
+import java.util.ArrayList;
+
 import org.springframework.stereotype.Component;
 
 import cn.caldm.www.post_context.domain.model.BlogPost;
+import cn.caldm.www.post_context.domain.model.BlogPostTag;
 
 @Component 
 public class PublicPostAssembler {
@@ -25,6 +28,7 @@ public class PublicPostAssembler {
         dto.setIsTop(domain.getIsTop());
         dto.setIsOriginal(domain.getIsOriginal());
         dto.setCreateTime(domain.getCreateTime());
+        dto.setUpdateTime(domain.getUpdateTime());
         dto.setPublishedTime(domain.getPublishedTime());
         dto.setViews(domain.getViews());
         dto.setLikes(domain.getLikes());
@@ -35,7 +39,13 @@ public class PublicPostAssembler {
         dto.setSeoDescription(domain.getSeoDescription());
         dto.setAllowComment(domain.getAllowComment());
         dto.setReprintSource(domain.getReprintSource());
-        dto.setTags(domain.getTags());
+        if (!domain.getTags().isEmpty()) {
+            for (BlogPostTag tag : domain.getTags()) {
+                dto.addTag(tag);
+            }
+        } else {
+            dto.setTags(new ArrayList<>());
+        }
         dto.setCategories(domain.getCategories());
         return dto;
     }
